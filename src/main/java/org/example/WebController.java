@@ -50,4 +50,10 @@ public class WebController {
         // Návrat na domovskú stránku (obnovenie zoznamu)
         return "redirect:/";
         }
+        @PostMapping("/vymazat/{id}")
+    public String spracujVymazanieKontaktu(@PathVariable Long id){
+        //Vymaže kontakt priamo z MySql databázy podľa ID
+        kontaktRepository.deleteById(id);
+         return "redirect:/";
+        }
     }
